@@ -546,7 +546,6 @@ window.mindmap = function (s) {
     if (p.x) s.notions.forEach((n, i) => { if (p.x[i]) n.x = p.x[i]; });
   });
   ["presentation", "bilan", "perspectives"].forEach((k) => { if (O[k]) P[k] = O[k]; });
-  if (O.transparence) C.transparence = O.transparence;
   const ST = { fait: "Terminée", encours: "En cours" };
 
   /* ---------- Utilitaires ---------- */
@@ -571,7 +570,6 @@ window.mindmap = function (s) {
 <div class="stats"><div class="stat"><b>${ok.length}/8</b>séances rédigées</div><div class="stat"><b>${nb}</b>notions analysées</div><div class="stat"><b>${S.length}</b>cartes mentales</div><div class="stat"><b>${P.projets.length}</b>projets</div></div>
 <p class="lead">Portfolio du module <b>${C.module}</b> — ${C.master}, encadré par ${C.enseignante} (${C.annee}).</p>
 <div class="grid">${tiles.map((t) => `<a class="card tile" href="${t[1]}"><b>${t[0]}</b><span>${t[2]}</span></a>`).join("")}</div>
-<div class="card"><b>Transparence</b><p>${C.transparence}</p></div>`;
   };
 
   const profil = (t = "presentation") => {
