@@ -3,10 +3,6 @@
    Réécrivez-les avec vos propres mots et vos souvenirs réels : les phrases d'impression
    (« je retiens », « j'apprécie ») sont des propositions à confirmer. */
 window.PERSO = {
-  transparence:
-    "J’ai utilisé un assistant d’IA pour structurer le code et proposer une première rédaction. " +
-    "Je l’ai ensuite relue, corrigée et complétée avec mon propre travail. Les sources sont citées dans la page Références.",
-
   presentation: [
     "Je suis enseignant d’éducation physique et sportive dans le cycle secondaire qualifiant (AREF Souss-Massa), recruté en 2024. J’ai étudié les sciences physiques, puis le sport, la communication des organisations et la technologie éducative : un parcours qui m’a conduit du terrain vers la formation à distance.",
     "Depuis 2024, je travaille avec la Direction des ressources numériques et pédagogiques sur les projets de formation à distance : gestionnaire d’e-Qissmi à l’AREF Souss-Massa, puis responsable national du projet, ainsi que gestionnaire et tuteur du projet JawazTICE. Je conçois des ressources pour Moodle (H5P, SCORM, présentations) et j’anime des ateliers sur Teams.",
