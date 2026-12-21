@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="claude:search" content="E-portfolio interactif du module Outils et compétences numériques (Master TEIP) : huit séances avec tableaux de notions, cartes mentales cliquables, réflexions, cartes de révision, profil et projets. Ressemble à un portfolio réflexif d’étudiant.">
+  <title>E-portfolio – Mohamed Hairoud</title>
+  <meta name="description" content="E-portfolio du module M232 « Outils et compétences numériques » – Master TEIP.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%233b4cca%27/%3E%3Ctext x=%2732%27 y=%2744%27 font-size=%2734%27 font-family=%27sans-serif%27 font-weight=%27700%27 text-anchor=%27middle%27 fill=%27white%27%3EMH%3C/text%3E%3C/svg%3E">
+  <style>
+/* Thème : variables CSS, clair/sombre automatique (ou via le bouton ◐). */
+:root{--bg:#f5f7fb;--card:#fff;--ink:#101a2e;--mut:#55617d;--acc:#3b4cca;--ok:#0e8f89;--warn:#b45309;--line:#dbe1ee;--soft:#e9edfb;--hero:#0e1b3a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1222;--card:#141e36;--ink:#e8edf8;--mut:#9aa7c7;--acc:#8b9bff;--ok:#2dd4bf;--warn:#fbbf24;--line:#26324f;--soft:#1b2748;--hero:#070d1c}}
+:root[data-theme="dark"]{--bg:#0b1222;--card:#141e36;--ink:#e8edf8;--mut:#9aa7c7;--acc:#8b9bff;--ok:#2dd4bf;--warn:#fbbf24;--line:#26324f;--soft:#1b2748;--hero:#070d1c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2{line-height:1.2;margin:.2em 0 .5em}h1{font-size:clamp(1.7rem,5vw,2.6rem)}h2{font-size:1.35rem;margin-top:1.6em}
+a{color:var(--acc)}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,.mm-b:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--card);padding:6px 10px;z-index:9}
+.top{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:8px 18px;background:var(--bg);border-bottom:1px solid var(--line)}
+.brand{font-weight:700;text-decoration:none;color:var(--ink)}
+#nav{display:flex;gap:2px;overflow-x:auto;flex:1;min-width:0}
+#nav a{white-space:nowrap;padding:5px 11px;border-radius:18px;text-decoration:none;color:var(--ink);font-size:.9rem}
+#nav a:hover{background:var(--soft)}#nav a[aria-current]{background:var(--acc);color:var(--bg);font-weight:600}
+#q{font:inherit;font-size:.88rem;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);width:170px}
+#theme{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:4px 10px;cursor:pointer}
+main{max-width:1000px;margin:0 auto;padding:24px 18px 70px}main:focus{outline:none}
+footer{text-align:center;color:var(--mut);font-size:.85rem;padding:20px}
+.lead{color:var(--mut)}.meta{color:var(--mut);font-size:.92rem}small{color:var(--mut);display:block}li small,b+small{display:inline;margin-left:6px}
+.draft{background:#fdf0dc;color:#8a4a06;border-radius:8px;padding:8px 12px;font-size:.88rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.grid .card{margin:0}
+.tile{text-decoration:none;color:inherit;display:block}.tile b{color:var(--acc);display:block}.tile span{color:var(--mut);font-size:.9rem}.tile:hover{border-color:var(--acc)}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 18px;color:var(--mut);font-size:.9rem}.stat b{display:block;font-size:1.8rem;color:var(--acc)}
+.hero{background:var(--hero);color:#fff;border-radius:16px;overflow:hidden;padding-top:26px}.hero h1,.hero p{padding:0 24px;margin:0 0 .3em}.hero p{color:#c7d2f0}
+.hero svg{display:block;width:100%;height:auto;margin-top:10px}.h1{fill:#16295a}.h2{fill:#0a1430}.trail{fill:none;stroke:#8b9bff;stroke-width:2.5;stroke-dasharray:1200;stroke-dashoffset:1200;animation:draw 2.2s ease-out .2s forwards}
+.n{stroke:#0b1222;stroke-width:2}.n.fait{fill:#2dd4bf}.n.encours{fill:#fbbf24;animation:pulse 1.8s ease-in-out infinite}.hero text{font-weight:700;fill:#0b1222;font-size:14px;pointer-events:none}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes pulse{50%{opacity:.4}}
+@media (prefers-reduced-motion:reduce){.trail{animation:none;stroke-dashoffset:0}.n.encours{animation:none}}
+.tag{display:inline-block;font-size:.76rem;padding:2px 9px;border-radius:12px}.tag.fait{background:#d9f3ef;color:#0a6560}.tag.encours{background:#fdf0dc;color:#8a4a06}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 16px}.tabs a{padding:6px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);text-decoration:none;color:var(--ink);font-size:.9rem}.tabs a.on{border-color:var(--acc);background:var(--soft);font-weight:600}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:640px}th,td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}th{background:var(--soft);font-size:.82rem;text-transform:uppercase;letter-spacing:.03em}
+.tl{list-style:none;margin:14px 0;padding:0 0 0 18px;border-left:3px solid var(--acc)}.tl>li{margin-bottom:16px}
+.chip{display:inline-block;font-size:.8rem;padding:2px 10px;border:1px solid var(--line);border-radius:12px;margin:2px 4px 2px 0;text-decoration:none}
+details.card summary{cursor:pointer}dl{display:grid;grid-template-columns:150px 1fr;gap:6px 14px;margin:12px 0 4px;font-size:.93rem}dt{color:var(--mut);font-weight:600}dd{margin:0}
+.bar{height:10px;background:var(--soft);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
+.mm{width:100%;height:auto;background:var(--card);border:1px solid var(--line);border-radius:12px}.mm line{stroke:var(--acc);stroke-width:1.4;opacity:.55}.mm .kl{stroke-dasharray:3 3;opacity:.4}
+.mm-c{fill:var(--acc)}.mm-ct{fill:#fff;font:600 15px system-ui,sans-serif}.mm-b{cursor:pointer}.mm-b rect{fill:var(--soft);stroke:var(--acc);transition:fill .2s}.mm-b text{fill:var(--ink);font:600 12.5px system-ui,sans-serif;pointer-events:none}.mm-b:hover rect,.mm-b.on rect{fill:var(--acc)}.mm-b:hover text,.mm-b.on text{fill:#fff}.kt{fill:var(--mut);font:12px system-ui,sans-serif}
+.fc{margin:12px 0}.card3{display:block;width:100%;min-height:190px;text-align:center;padding:24px;border:1px solid var(--acc);border-radius:14px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer}.card3 b{display:block;font-size:1.25rem;margin:6px 0}.card3 span{color:var(--mut);display:block}
+.fcb{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:10px}.fcb button{font:inherit;padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer}
+.refs li{margin:.5em 0}
+@media (max-width:640px){dl{grid-template-columns:1fr}#q{width:100%}}
+@media print{.top,footer,.fcb,.skip{display:none}body{background:#fff;color:#000}.card,.tw{break-inside:avoid}}
+
+.hh{display:flex;align-items:center;gap:18px;padding:0 24px}.hero .hh h1,.hero .hh p{padding:0}
+.avatar{width:104px;height:136px;object-fit:cover;border-radius:14px;border:3px solid #fff;flex:none;background:#fff}
+.avatar.big{width:120px;height:157px;border-color:var(--line)}
+.pres{display:flex;gap:20px;align-items:flex-start}
+@media (max-width:640px){.pres{flex-direction:column}.hh{flex-direction:column;align-items:flex-start}}
+
+</style>
+</head>
+<body>
+  <a class="skip" href="#app">Aller au contenu</a>
+  <header class="top">
+    <a class="brand" href="#/">Mohamed Hairoud</a>
+    <nav id="nav" aria-label="Rubriques"></nav>
+    <input id="q" type="search" placeholder="Rechercher une notion…" aria-label="Rechercher une notion">
+    <button id="theme" type="button" aria-label="Changer de thème">◐</button>
+  </header>
+  <main id="app" tabindex="-1"></main>
+  <footer>E-portfolio M232 · Master TEIP · <span id="foot"></span></footer>
+  <script>
+/* Configuration générale. Modifiez ici votre identité et le mode d'affichage. */
+window.CONFIG = {
+  nom: "Mohamed Hairoud",
+  photo: "data:image/jpeg;base64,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",
+  titre: "E-portfolio de développement professionnel et d’innovation pédagogique",
+  module: "M232 · Outils et compétences numériques",
+  master: "Master Technologies Éducatives et Innovation Pédagogique (TEIP)",
+  enseignante: "Pr. Samar Chakhrati",
+  annee: "2026–2027",
+  // false = site propre pour les visiteurs. Pour repérer vos champs à compléter, ouvrez index.html?brouillon
+  showDrafts: false,
+};
+
+</script>
+  <script>
+/* Contenu des 8 séances (= 8 parties du support de cours M232, Pr. Samar Chakhrati).
+   Dates : renseignez "AAAA-MM-JJ" dans le champ date. Les textes sont reformulés : relisez-les et personnalisez-les. */
+const N = (t, a, i, l, x, k) => ({ t, a, i, l, x, k }); // notion : titre, auteurs, idée, limite, application, mots-clés
+
+window.SESSIONS = [
+{ id: 1, partie: "Comprendre le numérique éducatif", pages: "p. 4–6", date: null, statut: "fait",
+  objectif: "Clarifier ce que recouvre le numérique éducatif et poser l’idée qui traverse tout le cours : l’outil, seul, ne produit pas l’apprentissage.",
+  livrable: "TP1 – Carte d’usages personnels et note de positionnement",
+  notions: [
+    N("Médium et méthode", "Clark (1983) ; Kozma (1991)", "Pour Clark, les écarts de résultats viennent de la méthode et non du média ; Kozma répond que certains médias rendent possibles des méthodes inédites.", "En classe réelle, média et méthode arrivent ensemble : impossible d’isoler l’effet.", "Pour E-QISSMI, je fixe l’objectif et la méthode avant de choisir entre H5P, SCORM ou Kahoot.", ["Média = véhicule", "Méthode d’abord", "Simulations"]),
+    N("Usage et appropriation", "Perriault (1989) ; Davis (1989)", "Les utilisateurs détournent ou abandonnent un outil selon leur projet ; l’adoption dépend de l’utilité et de la facilité perçues.", "Un outil très adopté peut être très mal utilisé : le modèle ne mesure pas la qualité pédagogique.", "J’observe comment les enseignants se servent réellement d’un outil avant de le généraliser.", ["Détournement", "Utilité perçue", "Facilité perçue"]),
+    N("Compétence numérique et littératie", "Conseil de l’UE (2018) ; Ferrari (2013) ; Gilster (1997)", "Être compétent, c’est utiliser le numérique de façon sûre, critique et responsable (cinq domaines) ; Gilster met le jugement critique avant l’habileté technique.", "Compétence, littératie et culture se confondent ; une définition ne dit pas comment mesurer.", "Je rattache chaque activité de formation à un domaine reconnu.", ["5 domaines", "Esprit critique", "Littératie"]),
+    N("Fracture numérique", "Tichenor et al. (1970) ; Hargittai (2002) ; van Dijk (2005)", "L’accès ne suffit pas : à équipement égal, les compétences diffèrent ; van Dijk distingue motivation, matériel, compétences et usage.", "Le mot « fracture » suggère une coupure nette et rend l’individu responsable ; parler d’inégalités est plus juste.", "Pour des enseignants à faible débit, je prévois une consigne claire, des ressources légères et une alternative hors ligne.", ["Niveau 1 : accès", "Niveau 2 : compétences", "4 formes d’accès"]),
+    N("Charge cognitive", "Miller (1956) ; Sweller (1988)", "La mémoire de travail est limitée : un outil ou une consigne qui l’encombre freine la compréhension (charge intrinsèque, extrinsèque, pertinente).", "Mesure surtout déclarative ; la charge pertinente est discutée.", "Je garde la même interface et la même identité visuelle d’un module à l’autre.", ["Intrinsèque", "Extrinsèque", "Pertinente"])
+  ],
+  ref: { decouvert: "Que la bonne question n’est pas « quel outil ? » mais « pour apprendre quoi, et comment ? ».", appris: "Que l’usage réel d’un outil compte plus que sa fiche technique, et que l’accès au matériel ne règle pas la question des compétences.", critique: "Les modèles d’adoption expliquent pourquoi on choisit un outil, pas si on l’utilise bien.", application: "Partir de l’objectif avant de choisir H5P, SCORM ou Kahoot pour E-QISSMI.", ameliorer: "Écrire ma propre grille de choix d’outils." } },
+
+{ id: 2, partie: "Les référentiels de compétences", pages: "p. 7–8", date: null, statut: "fait",
+  objectif: "Apprendre à situer ses compétences numériques avec des cadres reconnus, et à distinguer ce qui décrit une compétence de ce qui la mesure.",
+  livrable: "TP2 – Fiche de positionnement par domaine DigComp",
+  notions: [
+    N("Compétence : savoir-agir complexe", "McClelland (1973) ; Le Boterf (2000) ; Perrenoud (1997) ; Tardif (2006)", "Une compétence mobilise des ressources internes et externes dans une famille de situations ; elle se manifeste en situation, donc s’évalue par des productions.", "Définitions variables selon les disciplines ; risque de réduire la formation à des tâches mesurables.", "J’évalue mes parcours par des productions, pas seulement par des QCM.", ["Savoir-agir", "En situation", "Ressources"]),
+    N("DigComp", "Ferrari (2013) ; Carretero et al. (2017) ; Vuorikari et al. (2022)", "Cadre européen du citoyen : 5 domaines, 21 compétences, 8 niveaux ; la version 2.2 ajoute plus de 250 exemples (IA, données, travail à distance).", "Pensé pour le citoyen, moins précis sur les usages pédagogiques ; les niveaux sont des repères, pas des diplômes.", "Je formule mes objectifs avec un niveau de maîtrise visé.", ["5 domaines", "21 compétences", "8 niveaux"]),
+    N("DigCompEdu", "Redecker (2017)", "Cadre des enseignants et formateurs : 6 domaines, 22 compétences, 6 niveaux de A1 à C2.", "Dit ce qu’il faut viser, pas comment y parvenir ; descripteurs à adapter.", "Je situe mes ateliers à distance dans les domaines enseignement et évaluation.", ["6 domaines", "22 compétences", "A1 à C2"]),
+    N("Pix", "Pix (s. d.)", "Service public de test et de certification inspiré de DigComp : 5 domaines, 16 compétences, 8 niveaux, score sur 1 024 ; DigComp décrit, Pix mesure.", "Tâches courtes et standardisées ; un score global masque les écarts entre domaines.", "Je lis le détail du profil Pix plutôt que le score seul.", ["Épreuves adaptatives", "1 024 points", "Mesure"]),
+    N("Se positionner et s’auto-évaluer", "Kruger et Dunning (1999)", "On avance domaine par domaine, en appuyant chaque niveau sur une preuve et sur un regard extérieur, car les moins compétents tendent à se surestimer.", "Les niveaux sont des conventions que deux évaluateurs interprètent différemment.", "Chaque niveau de ce portfolio renvoie à une preuve datée.", ["Preuve datée", "Regard extérieur", "Biais de surestimation"])
+  ],
+  ref: { decouvert: "Qu’une compétence se prouve : un niveau déclaré sans trace reste une opinion.", appris: "À lire les domaines de DigComp et DigCompEdu et à distinguer les cadres qui décrivent de Pix qui mesure.", critique: "Les référentiels sont génériques ; je les adapte à mon contexte au lieu de les appliquer à la lettre.", application: "Positionner des enseignants avant une formation à distance.", ameliorer: "Joindre une preuve datée à chacun de mes niveaux." } },
+
+{ id: 3, partie: "Théories et modèles pédagogiques", pages: "p. 9–10", date: null, statut: "fait",
+  objectif: "Comprendre que tout choix d’outil traduit une conception de l’apprentissage, et disposer de modèles (SAMR, TPACK, alignement) pour l’analyser.",
+  livrable: "TP3 – Scénario pédagogique avec échelon SAMR visé",
+  notions: [
+    N("Les grands courants d’apprentissage", "Watson (1913) ; Skinner (1954) ; Piaget (1952) ; Dewey (1938) ; Papert (1980) ; Vygotsky (1978) ; Siemens (2005)", "Du comportement renforcé à la construction des connaissances, à l’aide d’autrui puis au réseau : ces courants se combinent plus qu’ils ne s’excluent.", "Le connectivisme est discuté : point de vue ou théorie ?", "Un quiz H5P à retour immédiat relève du béhaviorisme ; un forum de pairs, du socioconstructivisme.", ["Béhaviorisme", "Constructivisme", "Connectivisme"]),
+    N("Modèle SAMR", "Puentedura (2006) ; Hamilton et al. (2016)", "Quatre degrés de transformation d’une tâche : substitution, augmentation, modification, redéfinition ; un niveau élevé n’est pas forcément meilleur.", "Peu de validation empirique ; décrit la technologie, pas la qualité pédagogique.", "Je situe chaque activité sur l’échelle avant de décider de la faire évoluer.", ["Substitution", "Augmentation", "Modification", "Redéfinition"]),
+    N("Modèle TPACK", "Shulman (1986) ; Mishra et Koehler (2006)", "Une bonne intégration croise technologie, pédagogie et contenu (7 composantes) : l’outil m’aide-t-il à enseigner CE contenu avec CETTE méthode ?", "Frontières floues ; centré sur l’enseignant plus que sur l’apprenant.", "Je justifie chaque outil de mes ressources par la relation contenu, méthode et technologie.", ["Technologie", "Pédagogie", "Contenu"]),
+    N("Alignement constructif", "Tyler (1949) ; Bloom et al. (1956) ; Anderson et Krathwohl (2001) ; Biggs (1996)", "Objectifs, activités et évaluation doivent exprimer la même intention ; la taxonomie de Bloom révisée fournit des verbes d’action, de mémoriser à créer.", "Difficile pour les apprentissages ouverts ; une cohérence trop rigide étouffe l’imprévu.", "Dans E-QISSMI : objectifs explicites et seuil de réussite de 70 % pour chaque module.", ["Objectifs", "Activités", "Évaluation"]),
+    N("Andragogie et classe inversée", "Lindeman (1926) ; Knowles et al. (2015) ; Lage et al. (2000) ; Bergmann et Sams (2012)", "L’adulte apprend à partir de son expérience et de problèmes concrets ; la classe inversée place le contenu avant et la pratique ensemble.", "Principes peu validés empiriquement ; suppose un vrai travail préalable.", "Pour former des enseignants à distance, je pars de situations professionnelles et laisse un choix de livrable.", ["Expérience", "Problèmes concrets", "Contenu avant, pratique ensemble"])
+  ],
+  ref: { decouvert: "Que chaque choix d’outil traduit une conception de l’apprentissage, même quand on ne l’a pas formulée.", appris: "À combiner SAMR, TPACK et l’alignement constructif au lieu de n’en retenir qu’un.", critique: "SAMR peut pousser à viser le haut de l’échelle par principe, alors qu’une substitution bien pensée a sa valeur.", application: "Relire mes modules E-QISSMI : objectif, activité et évaluation vont-ils dans le même sens ?", ameliorer: "Faire un contrôle d’alignement avant chaque publication." } },
+
+{ id: 4, partie: "Chercher, évaluer et citer l’information", pages: "p. 11–12", date: null, statut: "fait",
+  objectif: "Se doter d’une méthode pour chercher, vérifier et citer l’information, y compris face aux contenus produits par l’IA.",
+  livrable: "TP4 – Dossier de veille et bibliographie commentée (Zotero)",
+  notions: [
+    N("Culture de l’information", "Zurkowski (1974) ; ALA (1989) ; ACRL (2015)", "Reconnaître un besoin, localiser, évaluer et utiliser l’information ; le cadre de l’ACRL (2015) le prolonge en six idées.", "La définition de 1989 néglige les conditions d’accès et précède le web social et l’IA.", "Je pars d’une question précise avant d’ouvrir un moteur de recherche.", ["Besoin", "Localiser", "Évaluer"]),
+    N("Processus de recherche", "Taylor (1968) ; Kuhlthau (1991)", "Chercher est un parcours de doutes en six étapes ; les opérateurs (ET, OU, SAUF), guillemets, troncature et filtres affinent les requêtes.", "Modèle issu d’étudiants en bibliothèque, moins direct pour le web.", "Je tiens un journal de recherche pour ma veille.", ["6 étapes", "Opérateurs", "Journal"]),
+    N("CRAAP et lecture latérale", "Blakeslee (2004) ; Wineburg et McGrew (2019) ; Caulfield (2019)", "CRAAP pose cinq questions sur une source ; les vérificateurs de faits quittent la page pour voir ce que d’autres en disent (méthode SIFT).", "Une grille seule rassure à tort ; l’étude de Wineburg et McGrew porte sur un petit échantillon américain.", "Je vérifie d’abord l’auteur dans un nouvel onglet.", ["CRAAP", "Lecture latérale", "SIFT"]),
+    N("IA générative et fiabilité", "Vaswani et al. (2017) ; Ji et al. (2023) ; UNESCO (2023)", "Une IA peut produire avec aplomb des contenus faux, références inventées comprises : tout se vérifie et l’usage se déclare.", "Les modèles évoluent vite : les taux d’erreur mesurés se périment.", "Mon agent de rapports Moodle rédige, mais les chiffres viennent de Moodle et un humain relit.", ["Hallucination", "Vérifier", "Déclarer l’usage"]),
+    N("Gérer ses sources et citer", "Corporation for Digital Scholarship (s. d.) ; APA (2020)", "Zotero enregistre, classe et cite ; APA 7 demande une citation (auteur, année) et une liste alphabétique ; les métadonnées importées se vérifient.", "L’outil automatise la forme, pas la qualité des sources.", "Je range mes références dès la première lecture.", ["Zotero", "APA 7", "Métadonnées"])
+  ],
+  ref: { decouvert: "Que chercher et vérifier sont deux métiers différents, surtout avec l’IA.", appris: "La lecture latérale, les opérateurs de recherche et la gestion des références avec Zotero.", critique: "CRAAP est un bon point de départ, mais il rassure à tort si l’on reste sur la page évaluée.", application: "Organiser ma veille sur le numérique éducatif et vérifier chaque référence proposée par une IA.", ameliorer: "Tenir un journal de recherche régulier." } },
+
+{ id: 5, partie: "Communiquer et collaborer en ligne", pages: "p. 13–14", date: null, statut: "fait",
+  objectif: "Comprendre ce qui rend un groupe en ligne vivant, et comment animer, collaborer et communiquer sans s’épuiser.",
+  livrable: null,
+  notions: [
+    N("Communauté d’enquête", "Garrison, Anderson et Archer (2000)", "Un cours en ligne vit par trois présences qui se soutiennent : cognitive, sociale et d’enseignement.", "Fondé sur des forums écrits ; coder les messages demande un long travail.", "J’ouvre mes forums par un temps de présentation avant la tâche académique.", ["Présence cognitive", "Présence sociale", "Présence d’enseignement"]),
+    N("Présence sociale et richesse des médias", "Short et al. (1976) ; Daft et Lengel (1986) ; Bailenson (2021)", "Le canal compte : visioconférence pour les messages ambigus ou chargés d’émotion, forum ou courriel pour l’information claire ; la visio fatigue.", "Théorie peu confirmée chez des utilisateurs aguerris ; l’analyse de Bailenson reste théorique.", "Pour mes ateliers Teams, je limite la durée et je prévois des pauses.", ["Richesse des médias", "Fatigue en visio", "Asynchrone"]),
+    N("Collaboration et interdépendance", "Deutsch (1949) ; Johnson et Johnson (2009) ; Dillenbourg (1999) ; Latané et al. (1979)", "Collaborer n’est pas se répartir des tâches : but commun, interdépendance positive et responsabilité individuelle ; sans visibilité des efforts, on tombe dans la paresse sociale.", "Définition très large ; une note mal conçue décourage l’entraide.", "Je définis rôles et livrable commun avant de lancer un travail de groupe.", ["Coopérer ≠ collaborer", "Interdépendance", "Paresse sociale"]),
+    N("Modèle de Salmon", "Salmon (2011)", "Cinq étapes pour animer en ligne : accès et motivation, socialisation, échange d’informations, construction de connaissances, développement ; on ne saute pas d’étape.", "Pensé pour des forums asynchrones ; les étapes se chevauchent.", "Je commence mes formations à distance par une activité simple de prise en main.", ["Accès", "Socialisation", "Construction"]),
+    N("Netiquette et dynamique de groupe", "Shea (1994) ; Hambridge (1995) ; Tuckman (1965)", "Se souvenir de l’humain derrière l’écran, relire avant d’envoyer ; un groupe passe par formation, turbulences, normalisation, performance, et une charte commune aide à en sortir.", "Règles variables selon les cultures ; Tuckman a étudié des groupes en présentiel.", "Je rédige une charte avec les participants de mes ateliers.", ["Charte", "4 phases", "Relire"])
+  ],
+  ref: { decouvert: "Qu’un groupe en ligne se construit par étapes : sans lien social, les échanges restent en surface.", appris: "Les trois présences, le modèle de Salmon et les conditions d’un vrai travail collaboratif.", critique: "Ces modèles viennent des forums asynchrones, alors que nos outils actuels sont plus mêlés.", application: "Mes ateliers Teams : charte de groupe, durée limitée, pauses.", ameliorer: "Mieux alterner synchrone et asynchrone." } },
+
+{ id: 6, partie: "Produire des contenus accessibles", pages: "p. 15–16", date: null, statut: "encours",
+  objectif: "Concevoir des contenus pédagogiques compréhensibles, accessibles à tous et réutilisables légalement.",
+  livrable: null,
+  notions: [
+    N("Apprentissage multimédia", "Mayer (2021) ; Paivio (1986)", "On apprend mieux avec des mots et des images bien associés, sans surcharge : voix plus image, suppression de l’inutile, segmentation.", "Effets variables selon l’expertise ; expériences courtes en laboratoire.", "Mes présentations H5P associent une voix à une image porteuse de sens.", ["Double codage", "Cohérence", "Segmentation"]),
+    N("Capsules : durée et format", "Guo et al. (2014)", "Le temps de visionnage plafonne vers six minutes : viser des capsules courtes, scénarisées, à objectif unique.", "Données de MOOC ; regarder longtemps n’est pas apprendre.", "Mes scripts vidéo d’accueil restent sous sept minutes.", ["3 à 7 minutes", "Script", "Un objectif"]),
+    N("Accessibilité et WCAG", "W3C (1999, 2023)", "WCAG 2.2 : perceptible, utilisable, compréhensible, robuste ; niveaux A, AA, AAA ; sous-titres, contrastes, texte alternatif, titres structurés.", "La conformité technique ne garantit pas l’utilisabilité ; les sous-titres automatiques se relisent.", "Je vérifie contrastes et sous-titres avant de déposer une ressource sur Moodle.", ["4 principes", "A / AA / AAA", "Sous-titres"]),
+    N("Conception universelle (CUA)", "Rose et Meyer (2002) ; CAST (2018)", "Prévoir dès la conception plusieurs moyens d’engagement, de représentation et d’action pour la diversité des apprenants.", "Multiplier les formats alourdit le travail ; preuves d’efficacité en construction.", "Proposer deux formats de livrable pour une même consigne.", ["Engagement", "Représentation", "Action"]),
+    N("Ressources libres et licences", "Lessig (2004) ; UNESCO (2019) ; Creative Commons (s. d.)", "Les ressources éducatives libres se réutilisent selon leur licence : CC BY demande de citer l’auteur, BY-SA de partager à l’identique.", "Une licence libre n’efface pas le droit à l’image ; qualité et durabilité variables.", "Je cite auteur et licence de chaque élément réutilisé.", ["CC BY", "BY-SA", "Domaine public"])
+  ],
+  ref: { decouvert: "Qu’un contenu pédagogique se conçoit pour tous dès le départ.", appris: "Principes de Mayer, capsules courtes, WCAG, CUA et licences libres.", critique: "Respecter une norme technique ne suffit pas : il faut tester avec de vrais utilisateurs.", application: "Contrôler l’accessibilité de mes ressources Moodle et H5P.", ameliorer: "À définir après la séance." } },
+
+{ id: 7, partie: "Se protéger : sécurité, données, droits et éthique", pages: "p. 17–18", date: null, statut: "encours",
+  objectif: "Mesurer les responsabilités que chaque outil engage : sécurité, vie privée, droit d’auteur et éthique de l’IA.",
+  livrable: null,
+  notions: [
+    N("Sécurité et hygiène numérique", "Saltzer et Schroeder (1975) ; ANSSI (2017) ; Grassi et al. (2017)", "Trois propriétés à protéger : confidentialité, intégrité, disponibilité ; gestes de base : mises à jour, sauvegardes, phrases de passe longues, double authentification.", "Aucune mesure n’est absolue ; les recommandations évoluent.", "J’active la double authentification sur mes comptes de formation.", ["Confidentialité", "Intégrité", "Disponibilité"]),
+    N("Vie privée et données personnelles", "Warren et Brandeis (1890) ; Westin (1967) ; Nissenbaum (2004) ; RGPD (2016)", "La vie privée, c’est contrôler ce qui est su de nous, par qui et dans quel contexte ; une donnée personnelle concerne une personne identifiable.", "Notion culturelle ; le consentement est parfois illusoire face à des services incontournables.", "Mes fichiers de bénéficiaires d’attestations et mes listes Teams contiennent des données personnelles : je limite ce qui est collecté.", ["Contexte", "Donnée personnelle", "Minimisation"]),
+    N("Droit d’auteur et licences CC", "Convention de Berne (1886) ; Creative Commons (s. d.)", "Une œuvre est protégée dès sa création ; « trouvé sur Internet » ne veut pas dire libre de droits ; licences BY, BY-SA, BY-NC, BY-ND, CC0.", "Une licence CC ne couvre ni le droit à l’image ni les marques ; elle est irrévocable pour les copies déjà diffusées.", "Je cite titre, auteur, licence et source de tout élément réutilisé.", ["Protection sans formalité", "Licences CC", "Mention correcte"]),
+    N("Éthique de l’IA et sobriété", "UNESCO (2021) ; Commission européenne (2022) ; Parlement européen (2024) ; ADEME et Arcep (2023)", "Ne pas nuire, protéger la vie privée, être transparent, garder une supervision humaine ; l’évaluation des acquis est classée à haut risque ; la fabrication des appareils pèse le plus sur l’environnement.", "Textes récents, interprétation mouvante ; évaluations environnementales incertaines.", "Je garde un contrôle humain sur toute décision d’évaluation et n’envoie pas de données personnelles à un outil non autorisé.", ["Supervision humaine", "Haut risque", "Sobriété"])
+  ],
+  ref: { decouvert: "Que chaque outil laisse des traces et engage des responsabilités.", appris: "Confidentialité, intégrité, disponibilité ; vie privée contextuelle ; licences ; principes d’éthique de l’IA.", critique: "Le consentement individuel protège peu face à des services devenus incontournables.", application: "Protéger les données de mes plateformes d’attestations et de rapports.", ameliorer: "À définir après la séance." } },
+
+{ id: 8, partie: "Évaluer, rendre compte et innover", pages: "p. 19–20", date: null, statut: "encours",
+  objectif: "Apprendre à évaluer ses usages, à les documenter dans un ePortfolio et à innover avec discernement.",
+  livrable: null,
+  notions: [
+    N("Évaluation formative et feedback", "Scriven (1967) ; Black et Wiliam (1998) ; Sadler (1989) ; Hattie et Timperley (2007)", "L’évaluation formative aide à apprendre ; un bon feedback répond à trois questions (où vais-je ? comment ? et ensuite ?) et porte sur la démarche plus que sur la personne.", "Effet variable selon la personne et le moment ; coûteux pour de grands groupes.", "Mes quiz H5P donnent un retour avant toute note.", ["Formative / sommative", "3 questions", "Action possible"]),
+    N("Critères, indicateurs, amélioration continue", "Jonsson et Svingby (2007) ; Shewhart (1939) ; Deming (1986)", "Un critère dit ce qu’on attend, un indicateur le rend observable, une preuve le démontre ; le cycle planifier-faire-vérifier-agir améliore un outil.", "Une grille trop fine fragmente l’évaluation ; on peut viser le chiffre plutôt que la qualité.", "Je teste un outil sur un petit groupe avant de le déployer.", ["Critère", "Indicateur", "PDCA"]),
+    N("ePortfolio et pratique réflexive", "Kolb (1984) ; Schön (1983) ; Barrett (2007) ; Zubizarreta (2009)", "On apprend en réfléchissant à son expérience ; un ePortfolio réunit des preuves choisies et une réflexion, avec dialogue ; Barrett distingue dépôt, vitrine et évaluation.", "Lourd à constituer et à lire ; risque de réflexion de façade quand il est noté.", "Ce portfolio : quelques preuves marquantes par séance, commentées.", ["Réflexion", "Preuves", "Dialogue"]),
+    N("Badges ouverts", "1EdTech (2024) ; Abramovich et al. (2013) ; Gibson et al. (2015)", "Open Badges 3.0 : émetteur, critères, preuves, date, titulaire ; sans critères ni preuves, un badge ne vaut rien.", "Risque de motivation extrinsèque ; reconnaissance inégale.", "Mes badges Moodle Academy servent de preuves dans la rubrique Productions.", ["Émetteur", "Critères", "Preuves"]),
+    N("Innovations : IA, analytiques, immersion", "Bloom (1984) ; Holmes et al. (2019) ; Zawacki-Richter et al. (2019) ; Slade et Prinsloo (2013) ; Makransky et al. (2019)", "IA, analytiques et réalité virtuelle se jugent avec les mêmes critères que les autres outils : nouveau ne veut pas dire meilleur.", "La recherche va moins vite que les outils ; les effets de laboratoire ne se retrouvent pas toujours en classe.", "Je teste à petite échelle, avec des indicateurs, avant de généraliser (agent de rapports).", ["Deux sigmas", "Analytiques", "Tester d’abord"])
+  ],
+  ref: { decouvert: "Qu’un portfolio sert à réfléchir autant qu’à montrer.", appris: "Feedback formatif, critères et indicateurs, badges ouverts, esprit critique face aux innovations.", critique: "Un portfolio noté risque de produire une réflexion écrite pour plaire plutôt que pour apprendre.", application: "Tester mes outils sur un petit groupe avant diffusion.", ameliorer: "À définir après la séance." } }
+];
+
+window.REPERES = [
+  ["DigComp 2.2", "5 domaines · 21 compétences · 8 niveaux · plus de 250 exemples"],
+  ["DigCompEdu", "6 domaines · 22 compétences · 6 niveaux (A1 à C2)"],
+  ["Pix", "5 domaines · 16 compétences · 8 niveaux · certification sur 1 024 points"],
+  ["Charge cognitive", "Intrinsèque · extrinsèque · pertinente"],
+  ["SAMR · TPACK", "4 niveaux · 7 composantes"],
+  ["CRAAP · SIFT", "5 critères · 4 gestes (s’arrêter, enquêter, trouver, remonter)"],
+  ["Kuhlthau · Salmon · Tuckman", "6 étapes de recherche · 5 étapes d’animation · 4 phases de groupe"],
+  ["WCAG 2.2", "4 principes · niveaux A, AA, AAA"]
+];
+
+</script>
+  <script>
+/* Profil, projets, productions, évolution, bilan. « À renseigner » = champ à compléter avec vos informations réelles. */
+window.PROFILE = {
+  presentation: [
+    "Je suis enseignant d’éducation physique et sportive dans le cycle secondaire qualifiant (AREF Souss-Massa), recruté en 2024. J’ai étudié les sciences physiques, puis le sport, la communication des organisations et la technologie éducative : un parcours qui m’a conduit du terrain vers la formation à distance.",
+    "Depuis 2024, je travaille avec la Direction des ressources numériques et pédagogiques sur les projets de formation à distance : gestionnaire d’e-Qissmi à l’AREF Souss-Massa, puis responsable national du projet, ainsi que gestionnaire et tuteur du projet JawazTICE. Je conçois des ressources pour Moodle (H5P, SCORM, présentations) et j’anime des ateliers sur Teams.",
+    "Je poursuis deux masters : Technologie éducative et innovation pédagogique à l’ESEF d’Agadir (Université Ibn Zohr), et Dispositifs numériques éducatifs à l’Université Bordeaux Montaigne. Ils me donnent les cadres théoriques pour comprendre et améliorer ce que je fais sur le terrain.",
+    "Mon objectif : devenir chef de division à la Direction des ressources numériques et pédagogiques, puis docteur-chercheur en enseignement à distance. Ma ligne de conduite reste la même : le numérique sert l’objectif d’apprentissage, jamais l’inverse."
+  ],
+  parcours: [
+    { t: "Responsable national du projet e-Qissmi", d: "Direction des ressources numériques et pédagogiques · en cours", pts: ["Pilotage et coordination nationale du projet de formation et d’apprentissage à distance"] },
+    { t: "Gestionnaire du projet e-Qissmi à l’AREF Souss-Massa", d: "2024–2026", pts: ["Gestion et suivi du projet au niveau régional", "Création de contenus numériques e-Qissmi (Moodle, H5P, SCORM)", "Ateliers à distance et rapports de formation"] },
+    { t: "Gestionnaire et tuteur du projet JawazTICE", d: "Depuis 2024 · en cours", pts: ["Gestion du projet et des contenus numériques associés", "Tutorat et accompagnement des bénéficiaires"] },
+    { t: "Tuteur de la formation de remédiation pédagogique", d: "2024–2025", pts: ["Tutorat et accompagnement pédagogique à distance"] },
+    { t: "Enseignant d’EPS, secondaire qualifiant", d: "AREF Souss-Massa · depuis mars 2024", pts: ["Enseignement de l’éducation physique et sportive"] },
+    { t: "Deux masters en cours : TEIP (Agadir) et DNE (Bordeaux Montaigne)", d: "En cours · 2025–2027", pts: ["Module M232 Outils et compétences numériques (huit séances)"] }
+  ],
+  formation: [
+    ["Master Dispositifs numériques éducatifs (DNE)", "Université Bordeaux Montaigne, France", "2026–2027 · en cours"],
+    ["Master Technologie éducative et innovation pédagogique (TEIP)", "École supérieure de l’éducation et de la formation, Université Ibn Zohr d’Agadir", "2025–2027 · en cours"],
+    ["Licence d’excellence en communication des organisations", "Faculté des lettres et sciences humaines Ben M’sik, Université Hassan II de Casablanca", "2023–2024"],
+    ["Licence professionnelle en éducation physique et sportive", "Institut des sciences du sport, Université Hassan 1er de Settat", "2018–2022"],
+    ["Baccalauréat en sciences physiques", "Lycée Zerktouni qualifiant, Béni Mellal", "2016–2018"]
+  ],
+  certifs: [
+    ["Attestation de création de contenu pédagogique (MOOC)", "Direction des ressources numériques et pédagogiques", "2026"],
+    ["Attestation de création de contenu e-Qissmi", "Direction des ressources numériques et pédagogiques", "2026"],
+    ["Attestation de création de contenu JawazTICE", "Direction des ressources numériques et pédagogiques", "2025–2026"],
+    ["Certificat de langue française, niveau B2 (Ev@lang)", "France Éducation international", "2026"],
+    ["Attestation d’encadrement, enseignement à distance (avril–mai)", "AREF Souss-Massa", "2026"],
+    ["Attestation d’encadrement, enseignement à distance (décembre)", "Direction provinciale de Chtouka Aït Baha", "2025"],
+    ["Attestation de tutorat de l’enseignement à distance", "Direction des ressources numériques et pédagogiques", "2024–2025"],
+    ["Attestation de remédiation pédagogique", "Direction des ressources numériques et pédagogiques", "2024–2025"],
+    ["Attestation Microsoft MOS", "Direction provinciale de Tata", "2024"],
+    ["Certificat de langue anglaise, niveau B1", "Rosetta Stone", "2024"],
+    ["Certificat de langue française, niveau B1", "Rosetta Stone", "2024"]
+  ],
+  objectifs: [
+    { t: "Chef de division à la Direction des ressources numériques et pédagogiques", d: "Piloter des projets nationaux de formation et de ressources numériques, coordonner les équipes régionales et garantir la qualité pédagogique des dispositifs." },
+    { t: "Docteur-chercheur en enseignement à distance", d: "Mener une recherche sur la conception, l’évaluation et l’amélioration des dispositifs d’enseignement à distance, à partir de mon terrain : e-Qissmi, JawazTICE, Moodle." }
+  ],
+  lienObjectifs: [
+    ["Chef de division", "Séances 2, 3 et 8", "Piloter par objectifs, indicateurs et preuves ; aligner objectifs, activités et évaluation ; améliorer en continu."],
+    ["Docteur-chercheur en EAD", "Séances 1, 4 et 8", "Poser une question de recherche, vérifier ses sources, citer correctement ; juger une innovation avec des critères."]
+  ],
+  competences: [
+    { t: "Ingénierie pédagogique", f: ["Aligner objectifs, activités et évaluation", "Scénariser un module (ADDIE, SAMR, TPACK)"], p: [["Séance 3", "#/seance/3"], ["Projet E-QISSMI", "#/profil/projets"]] },
+    { t: "Production de ressources numériques", f: ["Créer des activités H5P et des paquets SCORM", "Produire quiz, présentations et scripts vidéo"], p: [["Séance 6", "#/seance/6"], ["Projet E-QISSMI", "#/profil/projets"]] },
+    { t: "Animation et accompagnement", f: ["Animer des ateliers à distance", "Documenter la participation et rédiger les rapports"], p: [["Séance 5", "#/seance/5"]] },
+    { t: "Données et automatisation", f: ["Traiter des exports CSV", "Générer des documents en lot (attestations, rapports)"], p: [["Projets", "#/profil/projets"]] },
+    { t: "Culture numérique et veille", f: ["Se situer avec DigComp", "Évaluer une source par lecture latérale"], p: [["Séance 2", "#/seance/2"], ["Séance 4", "#/seance/4"]] },
+    { t: "Langues et bureautique", f: ["Arabe et français ; français B2 (Ev@lang, 2026) et anglais B1 (2024)", "Certification Microsoft MOS (2024)"], p: [] }
+  ],
+  projets: [
+    { n: "E-QISSMI : dispositif de formation à distance", s: "Réalisé", c: "Projet institutionnel du ministère de l’Éducation nationale pour la formation à distance. Gestionnaire du projet à l’AREF Souss-Massa (2024–2026), puis responsable national à la Direction des ressources numériques et pédagogiques. Problème : des ressources dispersées et de formes variées.", d: ["Cadrer objectifs et évaluations", "Produire syllabus, présentations H5P et paquets SCORM (seuil 70 %)", "Tester l’ensemble dans Moodle"], o: "Moodle, H5P, SCORM 1.2, Kahoot", r: "Paquets SCORM, activités H5P, quiz diagnostique et vitrine de huit badges Moodle Academy.", l: "Séances 3 et 6" },
+    { n: "Digitalisation des parcours PDP et PIP", s: "En cours", c: "Un Drive d’archives à transformer en dispositif homogène exploitable sur Moodle.", d: ["Auditer et cartographier les contenus", "Concevoir unités, vidéos et évaluations", "Rédiger le guide d’intégration Moodle"], o: "H5P, Moodle, PowerPoint", r: "À renseigner", l: "Séances 3 et 4" },
+    { n: "Ateliers à distance : animation et rapports", s: "Réalisé", c: "Ateliers animés sur Teams avec listes de participants à fiabiliser et rapports à produire en arabe.", d: ["Exporter la présence Teams", "Croiser avec les registres en normalisant l’arabe", "Rédiger rapports et fiches de présence"], o: "Teams, Excel, Word", r: "Rapports et fiches de présence en DOCX, PDF et Excel.", l: "Séances 5 et 7" },
+    { n: "Plateforme d’attestations", s: "En conception", c: "Attestations de formation à distance produites une à une, en arabe et en français.", d: ["Analyser besoins et risques d’erreur", "Concevoir le modèle bilingue", "Développer l’import CSV et la génération en lot"], o: "HTML, JavaScript, CSV, PDF", r: "À renseigner", l: "Séance 7" },
+    { n: "Agent IA de rapports de formation", s: "En conception", c: "Les statistiques Moodle sont riches mais longues à transformer en rapport.", d: ["Choisir les indicateurs", "Définir la structure type", "Relire et corriger avant diffusion"], o: "Statistiques Moodle, IA générative", r: "À renseigner", l: "Séances 4 et 8" },
+    { n: "Système de gestion pédagogique en EPS", s: "En construction", c: "Enseignant d’EPS dans le cycle qualifiant, je veux un système unique pour planifier l’année, suivre chaque élève et évaluer équitablement, en français et en arabe.", d: ["Définir l’architecture des documents", "Créer cahiers, fiches et classeur", "Rédiger des contrats bilingues"], o: "Excel, Google Sheets, Word", r: "À renseigner", l: "Séances 1 et 3" },
+    { n: "Emploi du temps général d’un lycée", s: "Réalisé", c: "Organiser l’emploi du temps d’un lycée sous de nombreuses contraintes.", d: ["Traduire les règles en contraintes", "Générer et vérifier avec FET", "Mettre en forme les tableaux"], o: "FET, Word", r: "Rapport global, tableaux par professeur et par classe.", l: "Séance 1" },
+    { n: "Logiquiz : outil H5P pour enseignants (projet du module)", s: "En cours", c: "Détecter une difficulté numérique de l’enseignement à distance chez les enseignants (qualifiant, Maroc, Moodle) et proposer un outil de création d’activités H5P.", d: ["Cadrer le problème et les besoins", "Diagnostiquer (questionnaire français et arabe, Value Proposition Canvas)", "Proposer l’outil et le valider"], o: "H5P, Moodle", r: "À renseigner", l: "Toutes les séances" }
+  ],
+  productions: [
+    { n: "TP1 – Carte d’usages et note de positionnement", s: 1, o: "Cartographier mes usages numériques et justifier mon positionnement.", i: "Repérer mes habitudes et les outils à rationaliser.", p: "À renseigner" },
+    { n: "TP2 – Fiche de positionnement DigComp", s: 2, o: "Situer mon niveau par domaine, avec preuve d’activité.", i: "Identifier mes priorités de progression.", p: "À renseigner" },
+    { n: "TP3 – Scénario pédagogique avec SAMR", s: 3, o: "Concevoir une séquence en visant un degré d’intégration par phase.", i: "Vérifier la cohérence objectifs, activités, évaluation.", p: "À renseigner" },
+    { n: "TP4 – Dossier de veille et bibliographie", s: 4, o: "Rechercher, évaluer et organiser des sources.", i: "Installer une méthode de veille durable.", p: "À renseigner" },
+    { n: "Note de cadrage et projet Logiquiz", s: 0, o: "Cadrer un projet de difficulté numérique en EAD.", i: "Relier le module à mon terrain.", p: "À renseigner" },
+    { n: "Badges Moodle Academy", s: 0, o: "Faire reconnaître mes compétences Moodle.", i: "Preuves vérifiables (Open Badges).", p: "À renseigner" }
+  ],
+  avantMaintenant: [
+    ["Choix des outils", "À renseigner", "Je pars de l’objectif et de la méthode avant de choisir l’outil."],
+    ["Conception de scénarios", "À renseigner", "Je vérifie l’alignement objectifs, activités, évaluation."],
+    ["Recherche d’information", "À renseigner", "Je vérifie mes sources par lecture latérale."],
+    ["Usage de l’IA", "À renseigner", "J’utilise l’IA avec contrôle humain et je déclare son usage."]
+  ],
+  bilan: [
+    ["Connaissances", "Usage et appropriation, charge cognitive, référentiels, SAMR et TPACK, alignement constructif, évaluation de l’information, collaboration en ligne."],
+    ["Compétences", "Choisir et justifier un outil, me situer par rapport à un référentiel, concevoir un scénario cohérent, vérifier et citer l’information."],
+    ["Pratiques", "Je m’appuie sur des cadres explicites au lieu de procéder par habitude."],
+    ["Valeur ajoutée", "Le module donne un langage commun pour analyser mes projets E-QISSMI, mes ressources Moodle et ma gestion pédagogique en EPS."],
+    ["Limites", "À renseigner : ce que je maîtrise encore imparfaitement."]
+  ],
+  perspectives: [
+    ["Court terme", "Compléter les séances 6 à 8, ajouter les preuves et finaliser le bilan."],
+    ["Moyen terme", "Appliquer les cadres du module à E-QISSMI, aux parcours PDP et PIP et à Logiquiz, puis mesurer l’effet."],
+    ["Long terme", "Devenir chef de division à la Direction des ressources numériques et pédagogiques, puis docteur-chercheur en enseignement à distance."]
+  ]
+};
+
+</script>
+  <script>
+/* Références principales (APA 7). La bibliographie complète figure aux p. 25-27 du support de cours. Vérifiez chaque entrée sur la source originale. */
+window.REFS = [
+  "Anderson, L. W., & Krathwohl, D. R. (Éds.). (2001). A taxonomy for learning, teaching, and assessing. Longman.",
+  "Bailenson, J. N. (2021). Nonverbal overload: A theoretical argument for the causes of Zoom fatigue. Technology, Mind, and Behavior, 2(1).",
+  "Biggs, J. (1996). Enhancing teaching through constructive alignment. Higher Education, 32(3), 347–364.",
+  "Blakeslee, S. (2004). The CRAAP test. LOEX Quarterly, 31(3).",
+  "Chakhrati, S. (2026). Outils et compétences numériques : Support de cours (Module M232, Master TEIP). École supérieure de l’éducation et de la formation, Université Ibn Zohr.",
+  "Clark, R. E. (1983). Reconsidering research on learning from media. Review of Educational Research, 53(4), 445–459.",
+  "Davis, F. D. (1989). Perceived usefulness, perceived ease of use, and user acceptance of information technology. MIS Quarterly, 13(3), 319–340.",
+  "Garrison, D. R., Anderson, T., & Archer, W. (2000). Critical inquiry in a text-based environment. The Internet and Higher Education, 2(2–3), 87–105.",
+  "Guo, P. J., Kim, J., & Rubin, R. (2014). How video production affects student engagement. Proceedings of Learning @ Scale, 41–50.",
+  "Hamilton, E. R., Rosenberg, J. M., & Akcaoglu, M. (2016). The SAMR model: A critical review and suggestions for its use. TechTrends, 60(5), 433–441.",
+  "Hargittai, E. (2002). Second-level digital divide. First Monday, 7(4).",
+  "Hattie, J., & Timperley, H. (2007). The power of feedback. Review of Educational Research, 77(1), 81–112.",
+  "Johnson, D. W., & Johnson, R. T. (2009). An educational psychology success story. Educational Researcher, 38(5), 365–379.",
+  "Kolb, D. A. (1984). Experiential learning. Prentice-Hall.",
+  "Kozma, R. B. (1991). Learning with media. Review of Educational Research, 61(2), 179–211.",
+  "Kruger, J., & Dunning, D. (1999). Unskilled and unaware of it. Journal of Personality and Social Psychology, 77(6), 1121–1134.",
+  "Kuhlthau, C. C. (1991). Inside the search process. Journal of the American Society for Information Science, 42(5), 361–371.",
+  "Le Boterf, G. (2000). Construire les compétences individuelles et collectives. Éditions d’Organisation.",
+  "Mayer, R. E. (2021). Multimedia learning (3e éd.). Cambridge University Press.",
+  "Mishra, P., & Koehler, M. J. (2006). Technological pedagogical content knowledge. Teachers College Record, 108(6), 1017–1054.",
+  "Nissenbaum, H. (2004). Privacy as contextual integrity. Washington Law Review, 79(1), 119–158.",
+  "Perriault, J. (1989). La logique de l’usage. Flammarion.",
+  "Puentedura, R. R. (2006). Transformation, technology, and education [Billet de blog]. http://hippasus.com/resources/tte/",
+  "Redecker, C. (2017). European framework for the digital competence of educators: DigCompEdu. Publications Office of the European Union.",
+  "Salmon, G. (2011). E-moderating (3e éd.). Routledge.",
+  "Siemens, G. (2005). Connectivism: A learning theory for the digital age. International Journal of Instructional Technology and Distance Learning, 2(1), 3–10.",
+  "Sweller, J. (1988). Cognitive load during problem solving. Cognitive Science, 12(2), 257–285.",
+  "Tardif, J. (2006). L’évaluation des compétences. Chenelière Éducation.",
+  "UNESCO. (2021). Recommandation sur l’éthique de l’intelligence artificielle. UNESCO.",
+  "UNESCO. (2023). Guidance for generative AI in education and research. UNESCO.",
+  "van Dijk, J. A. G. M. (2005). The deepening divide. Sage.",
+  "Vuorikari, R., Kluzer, S., & Punie, Y. (2022). DigComp 2.2: The digital competence framework for citizens. Publications Office of the European Union.",
+  "W3C. (2023). Web content accessibility guidelines (WCAG) 2.2. https://www.w3.org/TR/WCAG22/",
+  "Wineburg, S., & McGrew, S. (2019). Lateral reading and the nature of expertise. Teachers College Record, 121(11)."
+];
+
+</script>
+  <script>
+/* COUCHE PERSONNELLE : c'est ici que le portfolio prend votre voix.
+   Ces textes remplacent les versions par défaut de sessions.js et profile.js.
+   Réécrivez-les avec vos propres mots et vos souvenirs réels : les phrases d'impression
+   (« je retiens », « j'apprécie ») sont des propositions à confirmer. */
+window.PERSO = {
+  presentation: [
+    "Je suis enseignant d’éducation physique et sportive dans le cycle secondaire qualifiant (AREF Souss-Massa), recruté en 2024. J’ai étudié les sciences physiques, puis le sport, la communication des organisations et la technologie éducative : un parcours qui m’a conduit du terrain vers la formation à distance.",
+    "Depuis 2024, je travaille avec la Direction des ressources numériques et pédagogiques sur les projets de formation à distance : gestionnaire d’e-Qissmi à l’AREF Souss-Massa, puis responsable national du projet, ainsi que gestionnaire et tuteur du projet JawazTICE. Je conçois des ressources pour Moodle (H5P, SCORM, présentations) et j’anime des ateliers sur Teams.",
+    "Je poursuis deux masters : Technologie éducative et innovation pédagogique à l’ESEF d’Agadir (Université Ibn Zohr), et Dispositifs numériques éducatifs à l’Université Bordeaux Montaigne. Ils me donnent les cadres théoriques pour comprendre et améliorer ce que je fais sur le terrain.",
+    "Mon objectif : devenir chef de division à la Direction des ressources numériques et pédagogiques, puis docteur-chercheur en enseignement à distance. Ma ligne de conduite reste la même : le numérique sert l’objectif d’apprentissage, jamais l’inverse."
+  ],
+
+  bilan: [
+    ["Connaissances", "J’ai appris à distinguer usage et appropriation, à lire les cadres DigComp et DigCompEdu, à analyser une activité avec SAMR et TPACK, à vérifier une source par lecture latérale et à animer un groupe en ligne par étapes."],
+    ["Compétences", "Je sais mieux justifier le choix d’un outil, situer mon niveau avec une preuve, vérifier l’alignement d’un module et citer mes sources."],
+    ["Pratiques", "Je pars de l’objectif avant l’outil, je contrôle l’alignement de mes modules E-QISSMI et je vérifie ce que propose une IA avant de l’utiliser."],
+    ["Valeur ajoutée", "Le module m’a donné un langage commun pour parler de mes projets : E-QISSMI, mes ressources Moodle et ma gestion pédagogique en EPS."],
+    ["Limites", "À renseigner : ce que je maîtrise encore mal et ce que je veux travailler."]
+  ],
+
+  perspectives: [
+    ["Court terme", "Terminer les séances 6 à 8, ajouter mes preuves et mes dates, finaliser le bilan."],
+    ["Moyen terme", "Appliquer ces cadres à e-Qissmi, aux parcours PDP et PIP et à Logiquiz, mesurer l’effet sur les enseignants et préparer un projet de recherche en enseignement à distance."],
+    ["Long terme", "Devenir chef de division à la Direction des ressources numériques et pédagogiques, puis docteur-chercheur en enseignement à distance."]
+  ],
+
+  sessions: {
+    1: {
+      ref: {
+        decouvert: "Ce que je retiens d’abord : l’ordre des questions. On commence par l’objectif d’apprentissage, et l’outil vient après.",
+        appris: "Un outil adopté n’est pas forcément bien utilisé, et l’accès au matériel ne règle pas la question des compétences : accès, compétences et usage sont trois choses différentes.",
+        critique: "Le modèle de Davis explique bien l’adoption, mais il ne dit rien de la qualité pédagogique. Je garde donc toujours cette question : qu’est-ce que l’apprenant fait vraiment avec cet outil ?",
+        application: "Pour E-QISSMI, avant de choisir entre H5P, SCORM ou Kahoot, je note l’objectif et la méthode du module.",
+        ameliorer: "Rédiger ma propre grille de choix d’outils, en cinq questions, et la tester sur mon prochain module."
+      },
+      x: [
+        "Pour chaque module E-QISSMI, j’écris l’objectif et la méthode avant de choisir entre H5P, SCORM ou Kahoot.",
+        "Après un atelier, je regarde comment les enseignants se servent vraiment de la plateforme avant d’ajouter un nouvel outil.",
+        "Je rattache chaque activité de formation à un domaine DigComp ou DigCompEdu pour garder un langage commun.",
+        "En formation à distance, je pense aux enseignants à faible débit : consigne claire, ressources légères, alternative hors ligne.",
+        "Mes ressources gardent la même identité visuelle (bleu marine et or) d’un module à l’autre, pour que l’effort ne porte pas sur l’interface."
+      ]
+    },
+    2: {
+      ref: {
+        decouvert: "Dire « je maîtrise Moodle » ne vaut rien sans preuve. Une compétence se voit dans une production, pas dans une déclaration.",
+        appris: "DigComp décrit les compétences du citoyen, DigCompEdu celles de l’enseignant, Pix les mesure. Je sais maintenant les distinguer et dire à quoi sert chacun.",
+        critique: "Ces cadres restent généraux. Pour mon contexte (EPS, formation à distance au Maroc), je les adapte plutôt que de les appliquer à la lettre.",
+        application: "Avant une formation, je peux positionner les enseignants par domaine pour choisir le bon niveau de ressources.",
+        ameliorer: "Associer une preuve datée à chaque niveau de ce portfolio : badge Moodle Academy, production, lien."
+      },
+      x: [
+        "Dans mes parcours, j’évalue par une production (un quiz H5P, un scénario) et pas seulement par un QCM.",
+        "Je formule mes objectifs avec un domaine et un niveau visé, par exemple « créer un quiz H5P, niveau intermédiaire ».",
+        "Je situe mes ateliers à distance dans les domaines enseignement et apprentissage, et évaluation.",
+        "Je lis le profil Pix domaine par domaine plutôt que le score global.",
+        "Mes huit badges Moodle Academy servent de preuves externes, à côté de mes propres productions."
+      ]
+    },
+    3: {
+      ref: {
+        decouvert: "Chaque outil cache une idée de l’apprentissage. Un quiz avec correction immédiate relève du béhaviorisme ; un forum entre pairs, du socioconstructivisme.",
+        appris: "SAMR, TPACK et l’alignement constructif répondent à trois questions : que change l’outil, est-il cohérent avec le contenu et la méthode, et les objectifs, activités et évaluation vont-ils dans le même sens ?",
+        critique: "SAMR peut donner l’impression qu’il faut toujours monter vers la « redéfinition ». En EPS, une simple substitution (un cahier papier remplacé par un classeur Excel) fait déjà gagner un temps précieux.",
+        application: "Je relis mes modules E-QISSMI avec la grille d’alignement : l’objectif, l’activité H5P et l’évaluation (seuil de 70 %) mesurent-ils la même chose ?",
+        ameliorer: "Faire ce contrôle d’alignement avant chaque publication, pas après."
+      },
+      x: [
+        "Un quiz H5P avec retour immédiat relève du béhaviorisme ; un forum de pairs ou un atelier Teams, du socioconstructivisme.",
+        "Je place mes activités sur l’échelle avant de décider de les faire évoluer, par exemple mon classeur de suivi des élèves en EPS.",
+        "Pour chaque outil, je me demande s’il aide à enseigner CE contenu avec CETTE méthode, en EPS comme en formation d’enseignants.",
+        "Chaque module E-QISSMI a des objectifs explicites et un seuil de réussite de 70 % ; je vérifie que le quiz évalue ce que l’activité fait travailler.",
+        "Avec des enseignants adultes, je pars de situations professionnelles (le montage de projets techno-pédagogiques) et je laisse un choix de livrable."
+      ]
+    },
+    4: {
+      ref: {
+        decouvert: "Trouver une information est facile ; savoir si elle est fiable demande une méthode. Avec l’IA, c’est encore plus vrai.",
+        appris: "La lecture latérale : avant de lire un site en détail, j’ouvre un nouvel onglet pour voir ce que d’autres disent de son auteur. Et Zotero pour ne plus perdre mes sources.",
+        critique: "CRAAP aide à structurer, mais une grille seule peut rassurer à tort : un site bien présenté peut tromper. Il faut aussi regarder ailleurs.",
+        application: "Je vérifie l’existence de chaque référence proposée par une IA avant de l’utiliser, et je garde la trace de mes recherches.",
+        ameliorer: "Tenir un journal de recherche et ranger mes références dans Zotero dès la première lecture."
+      },
+      x: [
+        "Avant d’ouvrir un moteur de recherche, je formule ma question en une phrase.",
+        "Je note mes requêtes et mes opérateurs (ET, OU, SAUF) dans un journal pour ma veille sur le numérique éducatif.",
+        "Pour une source sur l’enseignement à distance, je regarde d’abord qui en est l’auteur et ce que d’autres en disent.",
+        "Dans mon projet d’agent de rapports Moodle, les chiffres viennent des statistiques de Moodle ; l’IA rédige, et je relis avant diffusion.",
+        "Je range chaque source dans Zotero dès la première lecture et je vérifie les métadonnées avant d’exporter la bibliographie."
+      ]
+    },
+    5: {
+      ref: {
+        decouvert: "Un groupe en ligne ne démarre pas tout seul. Sans lien social, les échanges restent en surface.",
+        appris: "Les trois présences de Garrison, les cinq étapes de Salmon et la différence entre coopérer (se partager le travail) et collaborer (construire ensemble).",
+        critique: "Ces modèles viennent surtout de forums écrits. Mes ateliers passent par Teams, en visio, avec des échanges plus rapides : je m’en sers comme repères, pas comme règles.",
+        application: "Pour mes ateliers Teams : un temps de présentation au début, une durée limitée, des pauses et une charte de groupe simple.",
+        ameliorer: "Mieux alterner le synchrone (visio) et l’asynchrone (forum, activité Moodle)."
+      },
+      x: [
+        "J’ouvre un forum ou un atelier par un temps de présentation avant la tâche académique.",
+        "Pour les ateliers Teams, je limite la durée et je prévois des pauses, car la visio fatigue.",
+        "Avant un travail de groupe, je définis les rôles et le livrable commun.",
+        "Je commence une formation à distance par une activité simple de prise en main de la plateforme, pas par un débat.",
+        "Je propose aux participants une charte courte : canaux, délais, rôles."
+      ]
+    },
+    6: {
+      ref: {
+        decouvert: "À confirmer après la séance : le support insiste sur le fait qu’un contenu se conçoit pour tous dès le départ.",
+        appris: "Notes de préparation : principes de Mayer, capsules de 3 à 7 minutes, WCAG, conception universelle et licences libres.",
+        critique: "À confirmer : respecter une norme technique ne garantit pas qu’un contenu soit vraiment utilisable.",
+        application: "Contrôler les contrastes, les sous-titres et la structure de mes ressources Moodle et H5P, ainsi que le script de ma vidéo d’accueil.",
+        ameliorer: "À définir après la séance."
+      },
+      x: [
+        "Dans mes présentations H5P, je choisis une image porteuse de sens et une voix plutôt qu’un long texte à l’écran.",
+        "Le script de ma vidéo d’accueil vise moins de sept minutes, pour un seul objectif.",
+        "Avant de déposer une ressource sur Moodle, je vérifie les contrastes et je relis les sous-titres.",
+        "Je peux proposer deux formats de livrable pour une même consigne.",
+        "Je cite l’auteur et la licence de chaque image ou texte réutilisé."
+      ]
+    },
+    7: {
+      ref: {
+        decouvert: "À confirmer après la séance : chaque outil laisse des traces et engage une responsabilité.",
+        appris: "Notes de préparation : confidentialité, intégrité, disponibilité ; vie privée selon le contexte ; licences Creative Commons ; principes d’éthique de l’IA.",
+        critique: "À confirmer : le consentement individuel protège peu quand le service est incontournable.",
+        application: "Protéger les données de mes outils : fichiers de bénéficiaires d’attestations et listes de présence Teams.",
+        ameliorer: "À définir après la séance."
+      },
+      x: [
+        "J’active la double authentification sur mes comptes de formation et j’utilise des phrases de passe longues.",
+        "Les listes de présence Teams et les fichiers de bénéficiaires d’attestations contiennent des données personnelles : je ne garde que le nécessaire.",
+        "Je cite le titre, l’auteur, la licence et la source de tout élément réutilisé dans mes ressources.",
+        "Je garde un contrôle humain sur toute évaluation et je n’envoie pas de données personnelles à un outil non autorisé."
+      ]
+    },
+    8: {
+      ref: {
+        decouvert: "À confirmer après la séance : un portfolio sert à réfléchir autant qu’à montrer.",
+        appris: "Notes de préparation : feedback formatif, critères et indicateurs, badges ouverts, esprit critique face aux innovations.",
+        critique: "À confirmer : s’il est noté, un portfolio peut pousser à écrire pour plaire plutôt que pour apprendre.",
+        application: "Tester mes outils sur un petit groupe avant diffusion.",
+        ameliorer: "À définir après la séance."
+      },
+      x: [
+        "Mes quiz H5P donnent un retour avant toute note.",
+        "Je teste une ressource avec un petit groupe, je mesure, je corrige, puis je généralise.",
+        "Pour ce portfolio, je choisis quelques preuves marquantes par séance et je les commente.",
+        "Mes huit badges Moodle Academy sont des preuves vérifiables : émetteur, critères, date.",
+        "Mon agent de rapports sera d’abord testé sur une formation avant d’être généralisé."
+      ]
+    }
+  }
+};
+
+</script>
+  <script>
+/* Génère une carte mentale SVG à partir des notions d'une séance (centre → notions → mots-clés). */
+window.mindmap = function (s) {
+  const W = 840, H = 480, cx = W / 2, cy = H / 2, n = s.notions.length;
+  const wrap = (t, m) => {
+    const L = [""];
+    t.split(" ").forEach((w) => {
+      const cur = L[L.length - 1];
+      if (cur && (cur + " " + w).length > m) L.push(w);
+      else L[L.length - 1] = (cur + " " + w).trim();
+    });
+    return L.slice(0, 3);
+  };
+  let lines = "", nodes = "", kids = "";
+  s.notions.forEach((no, i) => {
+    const a = -Math.PI / 2 + (i * 2 * Math.PI) / n;
+    const bx = cx + Math.cos(a) * 165, by = cy + Math.sin(a) * 135;
+    const L = wrap(no.t, 17), h = 28 + (L.length - 1) * 16;
+    lines += `<line x1="${cx}" y1="${cy}" x2="${bx}" y2="${by}"/>`;
+    nodes += `<g class="mm-b" data-i="${i}" tabindex="0" role="button" aria-label="${no.t}"><rect x="${bx - 68}" y="${by - h / 2}" width="136" height="${h}" rx="12"/>` +
+      L.map((l, j) => `<text x="${bx}" y="${by - h / 2 + 19 + j * 16}" text-anchor="middle">${l}</text>`).join("") + `</g>`;
+    no.k.forEach((k, j) => {
+      const ka = a + (j - (no.k.length - 1) / 2) * 0.36;
+      const kx = cx + Math.cos(ka) * 300, ky = cy + Math.sin(ka) * 205, c = Math.cos(ka);
+      const anchor = c > 0.25 ? "start" : c < -0.25 ? "end" : "middle";
+      lines += `<line class="kl" x1="${bx}" y1="${by}" x2="${kx}" y2="${ky}"/>`;
+      kids += `<text class="kt" text-anchor="${anchor}">` + wrap(k, 15).map((l, q) => `<tspan x="${kx}" y="${ky + 4 + q * 14}">${l}</tspan>`).join("") + `</text>`;
+    });
+  });
+  return `<svg class="mm" viewBox="0 0 ${W} ${H}" role="group" aria-label="Carte mentale de la séance ${s.id}">${lines}` +
+    `<circle class="mm-c" cx="${cx}" cy="${cy}" r="44"/><text class="mm-ct" x="${cx}" y="${cy - 2}" text-anchor="middle">Séance</text><text class="mm-ct" x="${cx}" y="${cy + 17}" text-anchor="middle">${s.id}</text>${nodes}${kids}</svg>`;
+};
+
+</script>
+  <script>
+/* Application : routeur par hash (#/page/sous-page) et rendu des vues à partir des données (data/*.js). */
+(() => {
+  "use strict";
+  const C = CONFIG, S = SESSIONS, P = PROFILE, app = document.querySelector("#app");
+  if (/brouillon/.test(location.search)) C.showDrafts = true; // mode relecture : index.html?brouillon
+  const avatar = (cls) => (C.photo ? `<img class="${cls}" src="${C.photo}" alt="Portrait de ${C.nom}" width="104" height="136">` : "");
+
+  /* Couche personnelle (data/perso.js) : remplace les textes par défaut par votre rédaction. */
+  const O = window.PERSO || {};
+  S.forEach((s) => {
+    const p = (O.sessions || {})[s.id];
+    if (!p) return;
+    if (p.ref) s.ref = p.ref;
+    if (p.x) s.notions.forEach((n, i) => { if (p.x[i]) n.x = p.x[i]; });
+  });
+  ["presentation", "bilan", "perspectives"].forEach((k) => { if (O[k]) P[k] = O[k]; });
+  const ST = { fait: "Terminée", encours: "En cours" };
+
+  /* ---------- Utilitaires ---------- */
+  const ph = (t) => (!C.showDrafts && /à renseigner/i.test(t) ? "En cours de rédaction" : t);
+  const draft = (t) => (C.showDrafts ? `<p class="draft">${t}</p>` : "");
+  const fmt = (d) => new Date(d + "T12:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+  const dateOf = (s) => (s.date ? fmt(s.date) : s.statut === "fait" ? (C.showDrafts ? "Date à renseigner" : "") : "Sans date · séance à venir");
+  const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const tag = (s) => `<span class="tag ${s}">${ST[s]}</span>`;
+  const proof = (p) => (/^https?:\/\//.test(p) ? `<a href="${esc(p)}" target="_blank" rel="noopener">Voir la preuve</a>` : ph(p));
+  const tabs = (base, list, cur) => `<div class="tabs" role="tablist">${list.map(([k, l]) => `<a role="tab" aria-selected="${k === cur}" class="${k === cur ? "on" : ""}" href="#/${base}/${k}">${l}</a>`).join("")}</div>`;
+  const table = (head, rows) => `<div class="tw"><table><thead><tr>${head.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  const notion = (x) => `<b>${x.t}</b> <small>${x.a}</small><p>${x.i}</p><p><em>Limite :</em> ${x.l}</p><p><em>Mon application :</em> ${x.x}</p>`;
+
+  /* ---------- Vues ---------- */
+  const home = () => {
+    const ok = S.filter((s) => s.statut === "fait"), nb = ok.reduce((a, s) => a + s.notions.length, 0);
+    const pts = S.map((s, i) => [75 + i * 92, 150 + Math.sin(i * 1.3) * 38]);
+    const tiles = [["Profil et projets", "#/profil", "Parcours, compétences, huit projets"], ["Les huit séances", "#/seances", "Comptes rendus, tableaux, cartes mentales"], ["Productions et preuves", "#/productions", "Travaux et traces d’apprentissage"], ["Évolution", "#/evolution", "Du point de départ à aujourd’hui"], ["Réviser", "#/reviser", "Cartes de révision interactives"], ["Bilan et perspectives", "#/bilan", "Valeur ajoutée du module"]];
+    return `<section class="hero"><div class="hh">${avatar("avatar")}<div><h1>${C.nom}</h1><p>${C.titre}</p></div></div>
+<svg viewBox="0 0 800 250" role="img" aria-label="Parcours en huit séances"><path class="h1" d="M0 205C150 160 280 200 420 170S680 140 800 180V250H0z"/><path class="h2" d="M0 235C200 205 400 240 600 220S760 215 800 225V250H0z"/><polyline class="trail" points="${pts.map((p) => p.join(",")).join(" ")}"/>${pts.map((p, i) => `<a href="#/seance/${i + 1}" aria-label="Séance ${i + 1}"><circle class="n ${S[i].statut}" cx="${p[0]}" cy="${p[1]}" r="17"/><text x="${p[0]}" y="${p[1] + 5}" text-anchor="middle">${i + 1}</text></a>`).join("")}</svg></section>
+<div class="stats"><div class="stat"><b>${ok.length}/8</b>séances rédigées</div><div class="stat"><b>${nb}</b>notions analysées</div><div class="stat"><b>${S.length}</b>cartes mentales</div><div class="stat"><b>${P.projets.length}</b>projets</div></div>
+<p class="lead">Portfolio du module <b>${C.module}</b> — ${C.master}, encadré par ${C.enseignante} (${C.annee}).</p>
+<div class="grid">${tiles.map((t) => `<a class="card tile" href="${t[1]}"><b>${t[0]}</b><span>${t[2]}</span></a>`).join("")}</div>
+`;
+  };
+
+  const profil = (t = "presentation") => {
+    const T = [["presentation", "Présentation"], ["parcours", "Parcours"], ["competences", "Compétences"], ["projets", "Projets"], ["objectifs", "Objectifs"]];
+    let b = "";
+    if (t === "presentation") b = `<div class="card pres">${avatar("avatar big")}<div>${P.presentation.map((p) => `<p>${p}</p>`).join("")}</div></div>`;
+    if (t === "parcours") b = `<ol class="tl">${P.parcours.map((x) => `<li><b>${x.t}</b><small>${ph(x.d)}</small>${x.pts.length ? `<ul>${x.pts.map((p) => `<li>${p}</li>`).join("")}</ul>` : ""}</li>`).join("")}</ol>` + `<h2>Formation universitaire</h2>${table(["Diplôme", "Établissement", "Période"], P.formation)}<h2>Attestations et certifications</h2>${table(["Titre", "Organisme", "Année"], P.certifs)}`;
+    if (t === "competences") b = `<div class="grid">${P.competences.map((c) => `<div class="card"><b>${c.t}</b><ul>${c.f.map((f) => `<li>${f}</li>`).join("")}</ul>${c.p.map((l) => `<a class="chip" href="${l[1]}">${l[0]}</a>`).join("")}</div>`).join("")}</div>`;
+    if (t === "projets") b = P.projets.map((p, i) => `<details class="card"${i ? "" : " open"}><summary><b>${p.n}</b> <span class="tag ${p.s === "Réalisé" ? "fait" : "encours"}">${p.s}</span></summary><dl><dt>Contexte</dt><dd>${p.c}</dd><dt>Démarche</dt><dd><ol>${p.d.map((d) => `<li>${d}</li>`).join("")}</ol></dd><dt>Outils</dt><dd>${p.o}</dd><dt>Résultats</dt><dd>${ph(p.r)}</dd><dt>Lien avec le module</dt><dd>${p.l}</dd></dl></details>`).join("");
+    if (t === "objectifs") b = P.objectifs.map((o) => `<div class="card"><b>${o.t}</b><p>${o.d}</p></div>`).join("") + `<h2>Ce que le module m’apporte</h2>` + table(["Objectif", "Séances", "Ce que j’en retire"], P.lienObjectifs);
+    return `<h1>Mon profil</h1>${tabs("profil", T, t)}${b}`;
+  };
+
+  const seances = () => `<h1>Les huit séances</h1><p class="lead">Une séance par partie du support de cours. Les séances 1 à 5 sont rédigées avec leur date ; les séances 6 à 8 sont en cours, sans date.</p><ol class="tl">${S.map((s) => `<li><a href="#/seance/${s.id}"><b>Séance ${s.id} · ${s.partie}</b></a> ${tag(s.statut)}<small>${dateOf(s)} · support de cours ${s.pages}</small></li>`).join("")}</ol>`;
+
+  const flash = (s) => `<div class="fc" data-s="${s.id}" data-i="0"><button type="button" class="card3"></button><div class="fcb"><button type="button" data-a="-1">Précédente</button><span></span><button type="button" data-a="1">Suivante</button><button type="button" data-a="r">Au hasard</button></div></div>`;
+
+  const seance = (n, t = "compte-rendu") => {
+    const s = S[n - 1] || S[0];
+    const T = [["compte-rendu", "Compte rendu"], ["tableau", "Tableau des notions"], ["carte", "Carte mentale"], ["reflexion", "Réflexion"], ["reviser", "Réviser"]];
+    const R = [["decouvert", "Ce que j’ai découvert"], ["appris", "Ce que j’ai appris"], ["critique", "Mon point de vue critique"], ["application", "Applications dans mon parcours"], ["ameliorer", "Ce que je souhaite améliorer"]];
+    let b = "";
+    if (t === "compte-rendu") b = `<div class="card"><b>Objectif de la séance</b><p>${s.objectif}</p></div>${s.livrable ? `<div class="card"><b>Livrable</b><p>${s.livrable}</p></div>` : ""}<div class="card"><b>Notions abordées</b><ul>${s.notions.map((x) => `<li>${x.t} <small>${x.a}</small></li>`).join("")}</ul></div>${s.statut !== "fait" ? draft("Séance en cours : ces notes viennent du support de cours et seront confirmées après la séance.") : ""}`;
+    if (t === "tableau") b = table(["Notion", "Auteurs", "Idée clé", "Limite", "Mon application"], s.notions.map((x) => [`<b>${x.t}</b>`, x.a, x.i, x.l, x.x]));
+    if (t === "carte") b = `<p class="lead">Touchez une branche pour lire la notion.</p>${mindmap(s)}<div class="card" id="mmp" aria-live="polite">${notion(s.notions[0])}</div>`;
+    if (t === "reflexion") b = `${draft("Brouillon à personnaliser : remplacez chaque phrase par votre propre vécu de la séance.")}<div class="grid">${R.map(([k, l]) => `<div class="card"><b>${l}</b><p>${s.ref[k]}</p></div>`).join("")}</div>`;
+    if (t === "reviser") b = flash(s);
+    return `<h1>Séance ${s.id} · ${s.partie}</h1><p class="meta">${tag(s.statut)} ${dateOf(s)} · support de cours ${s.pages}</p><div class="tabs sess">${S.map((x) => `<a class="${x.id === s.id ? "on" : ""}" href="#/seance/${x.id}/${t}">S${x.id}</a>`).join("")}</div>${tabs("seance/" + s.id, T, t)}${b}`;
+  };
+
+  const reviser = (n) => `<h1>Réviser</h1><div class="tabs sess">${S.map((x) => `<a class="${x.id === n ? "on" : ""}" href="#/reviser/${x.id}">S${x.id}</a>`).join("")}</div>${flash(S[n - 1] || S[0])}<h2>Repères chiffrés</h2>${table(["Notion", "Repères"], REPERES)}`;
+
+  const productions = () => `<h1>Productions et preuves</h1>${table(["Production", "Séance", "Objectif", "Intérêt", "Preuve"], P.productions.map((p) => [`<b>${p.n}</b>`, p.s ? `<a href="#/seance/${p.s}">S${p.s}</a>` : "—", p.o, p.i, proof(p.p)]))}<p class="lead">Chaque preuve (capture, lien Drive, badge) se renseigne dans <code>data/profile.js</code>.</p>`;
+
+  const evolution = () => {
+    const pct = Math.round((S.filter((s) => s.statut === "fait").length / S.length) * 100);
+    return `<h1>Mon évolution</h1><div class="bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div><p class="meta">${pct} % du module rédigé</p><ol class="tl">${S.map((s) => `<li><a href="#/seance/${s.id}"><b>Séance ${s.id}</b></a> ${tag(s.statut)}<small>${dateOf(s)}</small>${s.partie}<br><em>${s.ref.appris}</em></li>`).join("")}</ol><h2>Mes pratiques, avant et maintenant</h2>${table(["Domaine", "Avant", "Maintenant"], P.avantMaintenant.map((r) => [`<b>${r[0]}</b>`, ph(r[1]), r[2]]))}`;
+  };
+
+  const bilan = () => `<h1>Bilan et perspectives</h1>${draft("Bilan provisoire après cinq séances ; à finaliser après les séances 6 à 8.")}<div class="grid">${P.bilan.map((x) => `<div class="card"><b>${x[0]}</b><p>${ph(x[1])}</p></div>`).join("")}</div><h2>Perspectives</h2><div class="grid">${P.perspectives.map((x) => `<div class="card"><b>${x[0]}</b><p>${x[1]}</p></div>`).join("")}</div>`;
+
+  const references = () => `<h1>Références</h1><ul class="refs">${REFS.map((r) => `<li>${r}</li>`).join("")}</ul><p class="meta">Bibliographie complète : support de cours, p. 25 à 27. Vérifiez chaque référence sur la source originale.</p>`;
+
+  const search = (q) => {
+    const k = q.trim().toLowerCase();
+    const hits = k ? S.flatMap((s) => s.notions.filter((x) => [x.t, x.a, x.i, x.k.join(" ")].join(" ").toLowerCase().includes(k)).map((x) => ({ s, x }))) : [];
+    return `<h1>Recherche</h1><p class="lead">${k ? `${hits.length} résultat(s) pour « ${esc(q)} »` : "Saisissez un mot dans la barre de recherche."}</p>${hits.map(({ s, x }) => `<div class="card"><a href="#/seance/${s.id}/tableau"><b>${x.t}</b></a> <small>Séance ${s.id}</small><p>${x.i}</p></div>`).join("")}`;
+  };
+
+  /* ---------- Routeur ---------- */
+  const NAV = [["#/", "Accueil", ""], ["#/profil", "Profil", "profil"], ["#/seances", "Séances", "seances seance"], ["#/productions", "Productions", "productions"], ["#/evolution", "Évolution", "evolution"], ["#/reviser", "Réviser", "reviser"], ["#/bilan", "Bilan", "bilan"], ["#/references", "Références", "references"]];
+  const route = () => {
+    const [a = "", b, c] = location.hash.replace(/^#\/?/, "").split("/").map(decodeURIComponent);
+    const views = { seance: () => seance(+b || 1, c), seances, profil: () => profil(b), productions, evolution, bilan, references, reviser: () => reviser(+b || 1), recherche: () => search(b || "") };
+    app.dataset.s = a === "seance" ? +b || 1 : "";
+    app.innerHTML = (views[a] || home)();
+    document.title = `${C.nom} · E-portfolio M232`;
+    document.querySelector("#nav").innerHTML = NAV.map(([h, l, k]) => `<a href="${h}" ${k.split(" ").includes(a) || (!a && !k) ? 'aria-current="page"' : ""}>${l}</a>`).join("");
+    app.querySelectorAll(".fc").forEach((fc) => paint(fc, false));
+    window.scrollTo(0, 0);
+  };
+
+  /* ---------- Interactions ---------- */
+  const paint = (fc, back) => {
+    const x = S[fc.dataset.s - 1].notions[+fc.dataset.i], c = fc.querySelector(".card3");
+    c.dataset.back = back ? 1 : 0;
+    c.innerHTML = back ? `<b>${x.a}</b><span>${x.i}</span>` : `<small>Notion</small><b>${x.t}</b><span>Touchez pour retourner la carte</span>`;
+    fc.querySelector(".fcb span").textContent = `${+fc.dataset.i + 1} / ${S[fc.dataset.s - 1].notions.length}`;
+  };
+  const pick = (g) => {
+    document.querySelectorAll(".mm-b").forEach((n) => n.classList.toggle("on", n === g));
+    document.querySelector("#mmp").innerHTML = notion(S[app.dataset.s - 1].notions[+g.dataset.i]);
+  };
+  document.addEventListener("click", (e) => {
+    const fc = e.target.closest(".fc");
+    if (fc) {
+      const card = e.target.closest(".card3"), btn = e.target.closest("[data-a]");
+      if (card) paint(fc, card.dataset.back !== "1");
+      if (btn) {
+        const n = S[fc.dataset.s - 1].notions.length;
+        fc.dataset.i = btn.dataset.a === "r" ? Math.floor(Math.random() * n) : (+fc.dataset.i + +btn.dataset.a + n) % n;
+        paint(fc, false);
+      }
+    }
+    const g = e.target.closest(".mm-b");
+    if (g) pick(g);
+  });
+  document.addEventListener("keydown", (e) => {
+    const g = e.target.closest && e.target.closest(".mm-b");
+    if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); pick(g); }
+  });
+  document.querySelector("#q").addEventListener("input", (e) => {
+    history.replaceState(null, "", "#/recherche/" + encodeURIComponent(e.target.value));
+    route();
+  });
+  const root = document.documentElement;
+  try { if (localStorage.getItem("theme")) root.dataset.theme = localStorage.getItem("theme"); } catch (e) { /* stockage indisponible */ }
+  document.querySelector("#theme").addEventListener("click", () => {
+    const dark = (root.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) === "dark";
+    root.dataset.theme = dark ? "light" : "dark";
+    try { localStorage.setItem("theme", root.dataset.theme); } catch (e) { /* ignoré */ }
+  });
+  document.querySelector("#foot").textContent = `${C.enseignante} · ${C.annee}`;
+  addEventListener("hashchange", route);
+  route();
+})();
+
+</script>
+</body>
+</html>
